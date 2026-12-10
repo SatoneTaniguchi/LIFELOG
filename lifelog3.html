@@ -974,7 +974,9 @@ img { display: block; }
 'use strict';
 
 // ─── State ────────────────────────────────────────────────────────────────────
-let WORKER_URL    = localStorage.getItem('ll_worker_url') || '';
+// 2026-12-10 Worker の URL はアプリに書いておく（端末ごとに入れなくてよい・端末間でずれない）。設定画面で別の URL を入れたときだけそちらを使う
+const DEFAULT_WORKER_URL = 'https://divine-voice-245a.fituni19taniguchi.workers.dev';
+let WORKER_URL    = localStorage.getItem('ll_worker_url') || DEFAULT_WORKER_URL;
 let todayTweetsCache = [];   // { id, ts, date, text, imageUrl, notionId, status }
 let diariesCache     = [];
 let weeklyReviews    = JSON.parse(localStorage.getItem('ll_weekly') || '[]');
